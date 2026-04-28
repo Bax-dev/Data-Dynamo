@@ -1,12 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Libre_Baskerville, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from 'next-themes'
 import NavHeader from '@/components/index/nav-header'
+import ScrollToTop from '@/components/index/scroll-to-top'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const libreBaskerville = Libre_Baskerville({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-libre-baskerville',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+})
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://datadynamo.com'
 const SITE_NAME = 'Data Dynamo'
@@ -85,7 +94,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-  manifest: '/site.webmanifest',
+  manifest: '/manifest.webmanifest',
   formatDetection: { email: false, address: false, telephone: false },
 }
 
@@ -140,10 +149,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased bg-background">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body className={`${libreBaskerville.variable} ${geistMono.variable} font-sans antialiased bg-background`}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <NavHeader />
           {children}
+          <ScrollToTop />
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
         <script

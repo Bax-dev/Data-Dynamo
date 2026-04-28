@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 interface NavItem {
   label: string;
@@ -12,6 +13,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
+  { label: "Industries", href: "#industries" },
   { label: "About", href: "#about" },
   { label: "Solutions", href: "#solutions" },
   { label: "Contact", href: "#contact" },
@@ -25,6 +27,7 @@ interface TabProps {
 function NavHeader() {
   const [position, setPosition] = useState({ left: 0, width: 0, opacity: 0 });
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,6 +35,20 @@ function NavHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = original;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   return (
     <header
@@ -48,9 +65,10 @@ function NavHeader() {
         <Link
           href="/"
           aria-label="Data Dynamo home"
-          className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-lg font-bold tracking-tight text-transparent sm:text-xl"
+          className="text-lg font-bold tracking-tight sm:text-xl"
         >
-          DATA DYNAMO
+          <span className="text-white">Data </span>
+          <span className="text-primary">Dynamo</span>
         </Link>
 
         <ul
@@ -63,13 +81,56 @@ function NavHeader() {
           <Cursor position={position} />
         </ul>
 
-        <Link
-          href="#contact"
-          className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-105 hover:bg-primary/90"
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-panel"
+          onClick={() => setMenuOpen((v) => !v)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-background/70 text-foreground backdrop-blur transition-colors hover:border-primary hover:bg-primary/10 md:hidden"
         >
-          Get Started
-        </Link>
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </nav>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <motion.div
+              key="mobile-nav-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 top-16 z-40 bg-background/60 backdrop-blur-sm md:hidden"
+            />
+            <motion.div
+              id="mobile-nav-panel"
+              key="mobile-nav-panel"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="absolute inset-x-0 top-full z-50 border-b border-border bg-background/95 px-4 pb-6 pt-4 shadow-lg backdrop-blur-md md:hidden"
+            >
+              <ul className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-lg px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

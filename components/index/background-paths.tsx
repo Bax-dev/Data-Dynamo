@@ -1,7 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 
 function FloatingPaths({ position }: { position: number }) {
     const paths = Array.from({ length: 36 }, (_, i) => ({
@@ -52,26 +52,29 @@ function FloatingPaths({ position }: { position: number }) {
 
 export function BackgroundPaths({
     title = "Our Mission",
+    children,
 }: {
     title?: string;
+    children?: ReactNode;
 }) {
     const words = title.split(" ");
 
     return (
-        <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-background">
+        <div className="relative overflow-hidden bg-background py-24 sm:py-28">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(145,94,255,0.22),transparent_32%),radial-gradient(circle_at_20%_30%,rgba(93,54,180,0.18),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.5))]" />
             <div className="absolute inset-0">
                 <FloatingPaths position={1} />
                 <FloatingPaths position={-1} />
             </div>
 
-            <div className="relative z-10 container mx-auto px-4 md:px-6 text-center">
+            <div className="relative z-10 container mx-auto px-4 md:px-6">
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 2 }}
-                    className="max-w-4xl mx-auto"
+                    className="mx-auto max-w-6xl"
                 >
-                    <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-8 tracking-tighter">
+                    <h1 className="mb-8 text-center text-4xl font-bold tracking-tighter sm:text-6xl md:text-7xl">
                         {words.map((word, wordIndex) => (
                             <span
                                 key={wordIndex}
@@ -101,30 +104,7 @@ export function BackgroundPaths({
                         ))}
                     </h1>
 
-                    <div
-                        className="inline-block group relative bg-gradient-to-b from-primary/10 to-secondary/10 
-                        dark:from-primary/10 dark:to-secondary/10 p-px rounded-2xl backdrop-blur-lg 
-                        overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-                    >
-                        <Button
-                            variant="ghost"
-                            className="rounded-[1.15rem] px-8 py-6 text-lg font-semibold backdrop-blur-md 
-                            bg-background hover:bg-primary/5 dark:bg-background dark:hover:bg-primary/10 
-                            text-foreground dark:text-foreground transition-all duration-300 
-                            group-hover:-translate-y-0.5 border border-primary/20 dark:border-primary/20
-                            hover:shadow-md dark:hover:shadow-primary/20"
-                        >
-                            <span className="opacity-90 group-hover:opacity-100 transition-opacity">
-                                Learn More
-                            </span>
-                            <span
-                                className="ml-3 opacity-70 group-hover:opacity-100 group-hover:translate-x-1.5 
-                                transition-all duration-300"
-                            >
-                                →
-                            </span>
-                        </Button>
-                    </div>
+                    {children}
                 </motion.div>
             </div>
         </div>

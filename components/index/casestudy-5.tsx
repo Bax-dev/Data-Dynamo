@@ -1,4 +1,4 @@
-import { MoveRight } from "lucide-react";
+import { FaAws } from "react-icons/fa";
 import React from "react";
 
 interface CasestudyItem {
@@ -8,6 +8,7 @@ interface CasestudyItem {
   title: string;
   subtitle: string;
   image: string;
+  awsServices?: string[];
   link?: string;
 }
 
@@ -23,6 +24,7 @@ const defaultFeaturedCasestudy: CasestudyItem = {
   title: "Scalable Cloud Architecture",
   subtitle: "Build resilient infrastructure with AWS.",
   image: "https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=800&q=80",
+  awsServices: ["Amazon EC2", "Amazon VPC", "Elastic Load Balancing"],
   link: "#",
 };
 
@@ -34,6 +36,7 @@ const defaultCasestudies: CasestudyItem[] = [
     title: "AI-Powered Analytics",
     subtitle: "Transform data into actionable insights.",
     image: "https://images.unsplash.com/photo-1677442d019cecf8f6a3a0a70f3a1f8f?w=800&q=80",
+    awsServices: ["Amazon S3", "AWS Glue", "Amazon QuickSight"],
     link: "#",
   },
   {
@@ -43,6 +46,7 @@ const defaultCasestudies: CasestudyItem[] = [
     title: "Enterprise Security Framework",
     subtitle: "Protect your data with advanced security.",
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80",
+    awsServices: ["AWS IAM", "AWS KMS", "AWS Security Hub"],
     link: "#",
   },
 ];
@@ -55,13 +59,14 @@ export const Casestudy5 = ({
     <section className="py-32">
       <div className="container mx-auto">
         <div className="border border-border">
-          <a
-            href={featuredCasestudy.link || "#"}
+          <div
             className="group grid gap-4 overflow-hidden px-6 transition-colors duration-500 ease-out hover:bg-muted/40 lg:grid-cols-2 xl:px-28"
           >
-            <div className="flex flex-col justify-between gap-4 pt-8 md:pt-16 lg:pb-16">
-              <div className="flex items-center gap-2 text-2xl font-medium">
-                <img src={featuredCasestudy.logo} alt="logo" className="h-9" />
+            <div className="flex flex-col gap-6 pt-8 md:pt-16 lg:pb-16">
+              <div className="flex items-center gap-3 text-2xl font-medium">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#FF9900]/30 bg-[#FF9900]/12 text-[#FF9900]">
+                  <FaAws className="h-5 w-5" />
+                </span>
                 {featuredCasestudy.company}
               </div>
               <div>
@@ -75,10 +80,18 @@ export const Casestudy5 = ({
                     {featuredCasestudy.subtitle}
                   </span>
                 </h2>
-                <div className="flex items-center gap-2 font-medium">
-                  Learn more
-                  <MoveRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:translate-x-1" />
-                </div>
+                {featuredCasestudy.awsServices?.length ? (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {featuredCasestudy.awsServices.map((service) => (
+                      <span
+                        key={service}
+                        className="rounded-full border border-[#FF9900]/20 bg-[#FF9900]/8 px-3 py-1 text-xs font-medium text-[#FFB74D]"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </div>
             <div className="relative isolate py-16">
@@ -92,22 +105,23 @@ export const Casestudy5 = ({
                 </div>
               </div>
             </div>
-          </a>
+          </div>
           <div className="flex border-t border-border">
             <div className="hidden w-28 shrink-0 bg-[radial-gradient(var(--muted-foreground)_1px,transparent_1px)] [background-size:10px_10px] opacity-15 xl:block"></div>
             <div className="grid lg:grid-cols-2">
               {casestudies.map((item, idx) => (
-                <a
+                <div
                   key={item.company}
-                  href={item.link || "#"}
                   className={`group flex flex-col justify-between gap-12 border-border bg-background px-6 py-8 transition-colors duration-500 ease-out hover:bg-muted/40 md:py-16 lg:pb-16 xl:gap-16 ${
                     idx === 0
                       ? "xl:border-l xl:pl-8"
                       : "border-t lg:border-t-0 lg:border-l xl:border-r xl:pl-8"
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-2xl font-medium">
-                    <img src={item.logo} alt="logo" className="h-9" />
+                  <div className="flex items-center gap-3 text-2xl font-medium">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#FF9900]/30 bg-[#FF9900]/12 text-[#FF9900]">
+                      <FaAws className="h-4 w-4" />
+                    </span>
                     {item.company}
                   </div>
                   <div>
@@ -121,12 +135,20 @@ export const Casestudy5 = ({
                         {item.subtitle}
                       </span>
                     </h2>
-                    <div className="flex items-center gap-2 font-medium">
-                      Learn more
-                      <MoveRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:translate-x-1" />
-                    </div>
+                    {item.awsServices?.length ? (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {item.awsServices.map((service) => (
+                          <span
+                            key={service}
+                            className="rounded-full border border-[#FF9900]/20 bg-[#FF9900]/8 px-3 py-1 text-xs font-medium text-[#FFB74D]"
+                          >
+                            {service}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
-                </a>
+                </div>
               ))}
             </div>
             <div className="hidden w-28 shrink-0 bg-[radial-gradient(var(--muted-foreground)_1px,transparent_1px)] [background-size:10px_10px] opacity-15 xl:block"></div>

@@ -47,7 +47,7 @@ const Bucket = () => {
         const [first, ...rest] = prev;
         return [...rest, first];
       });
-    }, 2000);
+    }, 3200);
 
     return () => clearInterval(interval);
   }, []);
@@ -198,7 +198,7 @@ const Bucket = () => {
           </defs>
         </svg>
 
-        <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-none">
           <div
             className="relative w-full h-full flex justify-center items-center"
             style={{ paddingBottom: "65%" }}
@@ -211,26 +211,27 @@ const Bucket = () => {
                   <motion.div
                     key={chip.id}
                     initial={{
-                      y: isMobile ? -70 : -100,
+                      y: isMobile ? -56 : -84,
                       opacity: 0,
-                      scale: 0.8,
+                      scale: 0.9,
                       transition: {
-                        duration: 2,
-                        delay: 0.5,
-                        ease: [0.455, 0.03, 0.515, 0.955],
+                        duration: 1.4,
+                        delay: 0.2,
+                        ease: [0.22, 1, 0.36, 1],
                       },
                     }}
                     animate={{ y: 0, opacity: 1, scale: isMobile ? 1 : 1.25 }}
                     exit={{
-                      y: isMobile ? 100 : 130,
-                      scale: 0.8,
+                      y: isMobile ? 84 : 108,
+                      scale: 0.92,
                       transition: {
-                        duration: 0.8,
+                        duration: 1.05,
+                        ease: [0.4, 0, 0.2, 1],
                       },
                     }}
                     transition={{
-                      duration: 0.5,
-                      ease: [0.455, 0.03, 0.515, 0.955],
+                      duration: 1.15,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                     className="bg-card border border-border z-10 rounded-full p-2 w-[240px] shadow-sm absolute pointer-events-auto flex items-center gap-2 origin-bottom"
                   >

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
@@ -83,21 +85,6 @@ export const FAQSection = ({ items = defaultFAQs }: FAQSectionProps) => {
               )}
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 p-8 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
-          <h3 className="text-xl font-semibold text-foreground mb-2">
-            {"Didn't find your answer?"}
-          </h3>
-          <p className="text-muted-foreground mb-4">
-            Contact our team for personalized assistance with your AWS infrastructure needs.
-          </p>
-          <a
-            href="mailto:info@datadynamo.org"
-            className="inline-block px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors duration-200 font-medium"
-          >
-            Contact Us
-          </a>
         </div>
       </div>
     </section>

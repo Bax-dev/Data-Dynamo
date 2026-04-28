@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 
 const DigitalSerenity = ({ title, description }: { title: string; description: string }) => {
@@ -130,7 +132,7 @@ const DigitalSerenity = ({ title, description }: { title: string; description: s
   return (
     <>
       <style>{pageStyles}</style>
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 text-foreground font-sans overflow-hidden relative py-20">
+      <div className="bg-gradient-to-br from-background via-background to-primary/5 text-foreground font-sans overflow-hidden relative py-20">
         
         <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -157,7 +159,7 @@ const DigitalSerenity = ({ title, description }: { title: string; description: s
         <div className="floating-element-animate" style={{ top: '60%', left: '85%', animationDelay: '1s' }}></div>
         <div className="floating-element-animate" style={{ top: '40%', left: '10%', animationDelay: '1.5s' }}></div>
 
-        <div className="relative z-10 min-h-screen flex flex-col justify-between items-center px-6 py-10 sm:px-8 sm:py-12 md:px-16 md:py-20">
+        <div className="relative z-10 flex items-center justify-center px-6 py-10 sm:px-8 sm:py-12 md:px-16 md:py-20">
           <div className="text-center max-w-5xl mx-auto relative">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-foreground text-decoration-animate">
               <div className="mb-4 md:mb-6">

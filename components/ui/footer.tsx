@@ -11,7 +11,16 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Company Info */}
           <div className="flex flex-col gap-4">
-            <div className="text-2xl font-bold text-primary">Data Dynamo</div>
+            <div className="inline-flex w-fit items-center rounded-full border border-primary/20 bg-white/[0.04] px-4 py-2.5 backdrop-blur-md">
+              <div className="leading-none">
+                <div className="text-xs font-semibold uppercase tracking-[0.34em] text-white">
+                  Data
+                </div>
+                <div className="mt-1 text-lg font-bold tracking-tight text-primary">
+                  Dynamo
+                </div>
+              </div>
+            </div>
             <p className="text-muted-foreground text-sm">
               Advanced AWS cloud solutions for enterprise transformation
             </p>
@@ -64,21 +73,6 @@ export const Footer = () => {
                   About Us
                 </a>
               </li>
-              <li>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
-                  Team
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
-                  Careers
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -112,7 +106,7 @@ export const Footer = () => {
         <div className="border-t border-border pt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <p className="text-muted-foreground text-sm">
-              © {currentYear} Data Dynamo. All rights reserved. AWS is a trademark of Amazon Web Services.
+              © {currentYear} Data Dynamo. All rights reserved.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:justify-end">
               <a
